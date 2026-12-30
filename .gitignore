@@ -1,0 +1,38 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Competition data & large archives (download from Kaggle into data/)
+data/*.csv
+data/*.zip
+data/*.parquet
+*.zip
+
+# Model checkpoints, HuggingFace cache, probability matrices & submissions
+checkpoints/
+hf_cache/
+artifacts/
+submissions/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.npz
+baseline_submission.csv
+submission.csv
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

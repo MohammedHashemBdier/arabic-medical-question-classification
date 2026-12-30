@@ -1,0 +1,277 @@
+{
+  "dataset": {
+    "source": "Altibbi Arabic Medical Q&A (FITE NLP 2026 Kaggle Competition)",
+    "total_samples": 72669,
+    "train_raw": 58135,
+    "train_clean": 58101,
+    "validation": 7267,
+    "test": 7267,
+    "trainval_65k_clean": 65355,
+    "num_classes": 10,
+    "adversarial_validation_auc": 0.5095
+  },
+  "preprocessing_ablation": [
+    {
+      "exp": "Raw Text (No Cleaning)",
+      "val_macro_f1": 0.8183
+    },
+    {
+      "exp": "Arabic Normalization + Diacritics + Tatweel Removal (Selected Baseline)",
+      "val_macro_f1": 0.8262
+    },
+    {
+      "exp": "Aggressive Stopword Removal (drops negations)",
+      "val_macro_f1": 0.8252
+    },
+    {
+      "exp": "Removing English Medical Terms (TSH, HbA1c, CBC)",
+      "val_macro_f1": 0.8234
+    }
+  ],
+  "validation_benchmarks_train_only": [
+    {
+      "tag": "baseline_tfidf_lr",
+      "model": "TF-IDF + Logistic Regression (Baseline)",
+      "family": "Baseline",
+      "val_macro_f1": 0.8262,
+      "val_accuracy": 0.85111,
+      "val_logloss": null
+    },
+    {
+      "tag": "subword_5f",
+      "model": "AraBERT + ARBERT WordPiece Subword TF-IDF (5-Fold)",
+      "family": "Classical",
+      "val_macro_f1": 0.84231,
+      "val_accuracy": 0.86528,
+      "val_logloss": 0.45599
+    },
+    {
+      "tag": "nbsvm_5f",
+      "model": "Wang & Manning NB-SVM (5-Fold)",
+      "family": "Classical",
+      "val_macro_f1": 0.84675,
+      "val_accuracy": 0.87161,
+      "val_logloss": 0.44864
+    },
+    {
+      "tag": "classical_v3",
+      "model": "TF-IDF + Ridge / SGD / SVC Blend (v3)",
+      "family": "Classical",
+      "val_macro_f1": 0.84783,
+      "val_accuracy": 0.86858,
+      "val_logloss": 0.43164
+    },
+    {
+      "tag": "mdeberta_v3_msd",
+      "model": "mDeBERTa-v3-base (Mean+CLS+MSD)",
+      "family": "Multilingual Transformer",
+      "val_macro_f1": 0.85121,
+      "val_accuracy": 0.87354,
+      "val_logloss": 0.41155
+    },
+    {
+      "tag": "classical",
+      "model": "TF-IDF v1 (Word 1-2 + Char 3-5)",
+      "family": "Classical",
+      "val_macro_f1": 0.85257,
+      "val_accuracy": 0.87202,
+      "val_logloss": 0.44272
+    },
+    {
+      "tag": "classical_v2",
+      "model": "TF-IDF v2 (Word 1-3 + Char 2-6)",
+      "family": "Classical",
+      "val_macro_f1": 0.85257,
+      "val_accuracy": 0.8712,
+      "val_logloss": 0.43043
+    },
+    {
+      "tag": "classical_v4_5f",
+      "model": "Classical V4 Word+Char TF-IDF (5-Fold)",
+      "family": "Classical",
+      "val_macro_f1": 0.85306,
+      "val_accuracy": 0.8723,
+      "val_logloss": 0.42889
+    },
+    {
+      "tag": "sparse_mlp_5f",
+      "model": "WideDeepSparseNet v1 (5-Fold)",
+      "family": "Sparse Neural Net",
+      "val_macro_f1": 0.85339,
+      "val_accuracy": 0.87326,
+      "val_logloss": 0.4251
+    },
+    {
+      "tag": "camelbert_mix",
+      "model": "CAMeLBERT-Mix (v1)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.85498,
+      "val_accuracy": 0.87464,
+      "val_logloss": 0.43594
+    },
+    {
+      "tag": "marbertv2",
+      "model": "MARBERTv2 (v1)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.85579,
+      "val_accuracy": 0.87684,
+      "val_logloss": 0.45266
+    },
+    {
+      "tag": "sparse_mlp_v2_5f",
+      "model": "WideDeepHybridSparseNet v2 + 18 Domain Features (5-Fold)",
+      "family": "Sparse Neural Net",
+      "val_macro_f1": 0.8564,
+      "val_accuracy": 0.87615,
+      "val_logloss": 0.40622
+    },
+    {
+      "tag": "camelbert_wlp_5f",
+      "model": "CAMeLBERT-Mix WLP4+Attn+LLRD (5-Fold)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.85737,
+      "val_accuracy": 0.87712,
+      "val_logloss": 0.39189
+    },
+    {
+      "tag": "marbertv2_wlp_5f",
+      "model": "MARBERTv2 WLP4+Attn+LLRD (5-Fold)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.85843,
+      "val_accuracy": 0.87946,
+      "val_logloss": 0.38951
+    },
+    {
+      "tag": "arbertv2_msd",
+      "model": "ARBERTv2 (Mean+CLS+MSD)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.8605,
+      "val_accuracy": 0.87932,
+      "val_logloss": 0.42224
+    },
+    {
+      "tag": "arabertv02_dapt_wlp_5f",
+      "model": "AraBERTv02 DAPT-MLM WLP4+Attn+LLRD (5-Fold)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.86285,
+      "val_accuracy": 0.88441,
+      "val_logloss": 0.3649,
+      "oof_macro_f1": 0.86967
+    },
+    {
+      "tag": "arabertv02_large",
+      "model": "AraBERTv02-Large (Mean+CLS+MSD)",
+      "family": "Arabic Large Transformer",
+      "val_macro_f1": 0.86384,
+      "val_accuracy": 0.88565,
+      "val_logloss": 0.37103
+    },
+    {
+      "tag": "arabertv02_wlp_5f",
+      "model": "AraBERTv02 WLP4+Attn+LLRD (5-Fold)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.86533,
+      "val_accuracy": 0.88689,
+      "val_logloss": 0.36627,
+      "oof_macro_f1": 0.86751
+    },
+    {
+      "tag": "arabertv02_large_wlp_5f",
+      "model": "AraBERTv02-Large WLP4+Attn+LLRD (3-Fold)",
+      "family": "Arabic Large Transformer",
+      "val_macro_f1": 0.86581,
+      "val_accuracy": 0.88675,
+      "val_logloss": 0.3643
+    },
+    {
+      "tag": "arabertv02",
+      "model": "AraBERTv02-base (v1)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.86598,
+      "val_accuracy": 0.88647,
+      "val_logloss": 0.39335
+    },
+    {
+      "tag": "arbertv2_dapt_rdrop",
+      "model": "ARBERTv2 DAPT-MLM + R-Drop",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.86599,
+      "val_accuracy": 0.88496,
+      "val_logloss": 0.40877
+    },
+    {
+      "tag": "arabertv02_msd",
+      "model": "AraBERTv02-base (Mean+CLS+MSD)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.86705,
+      "val_accuracy": 0.88785,
+      "val_logloss": 0.37442
+    },
+    {
+      "tag": "arbertv2_wlp_5f",
+      "model": "ARBERTv2 WLP4+Attn+LLRD (5-Fold)",
+      "family": "Arabic Transformer",
+      "val_macro_f1": 0.86821,
+      "val_accuracy": 0.8873,
+      "val_logloss": 0.37255,
+      "oof_macro_f1": 0.86469
+    },
+    {
+      "tag": "final_power_ensemble_val",
+      "model": "Nested-CV Power-Mean Ensemble (gamma=0.25, 15 Models)",
+      "family": "Ensemble",
+      "val_macro_f1": 0.87828,
+      "val_accuracy": 0.89679,
+      "val_logloss": 0.34291,
+      "nested_cv_macro_f1": 0.87804,
+      "bootstrap_win_rate_vs_sub05": 0.984
+    }
+  ],
+  "kaggle_public_leaderboard_verified": [
+    {
+      "submission": "final_sub_65k_v1_power.csv",
+      "description": "OOF-Learned GeoMean 65k Ensemble (11 models across 3 families, gamma=0.0)",
+      "public_lb_macro_f1": 0.88527
+    },
+    {
+      "submission": "sub_05_5model_blend.csv",
+      "description": "5-Model Core Blend (AraBERT + ARBERT + MARBERT + CAMeLBERT + Classical)",
+      "public_lb_macro_f1": 0.88504
+    },
+    {
+      "submission": "final_sub_65k_v2_balanced.csv",
+      "description": "50/50 Hybrid (OOF-GeoMean 65k + 5-Model Core)",
+      "public_lb_macro_f1": 0.88484
+    },
+    {
+      "submission": "sub_08_8model_log_blend.csv",
+      "description": "8-Model Log-Probability Blend (train-only)",
+      "public_lb_macro_f1": 0.88422
+    },
+    {
+      "submission": "final_sub_1_power_ensemble.csv",
+      "description": "Nested-CV Power-Mean Ensemble (train-only, gamma=0.25)",
+      "public_lb_macro_f1": 0.88276
+    },
+    {
+      "submission": "sub_camelbert_wlp_5f.csv",
+      "description": "Single Family: CAMeLBERT-Mix WLP4 (5-Fold)",
+      "public_lb_macro_f1": 0.87307
+    },
+    {
+      "submission": "sub_arabertv02_dapt_wlp_5f.csv",
+      "description": "Single Family: AraBERTv02 DAPT-MLM WLP4 (5-Fold)",
+      "public_lb_macro_f1": 0.8715
+    },
+    {
+      "submission": "sub_marbertv2_wlp_5f.csv",
+      "description": "Single Family: MARBERTv2 WLP4 (5-Fold)",
+      "public_lb_macro_f1": 0.8711
+    },
+    {
+      "submission": "sub_01_tfidf_word_char.csv",
+      "description": "Classical TF-IDF Word+Char Only",
+      "public_lb_macro_f1": 0.84986
+    }
+  ]
+}

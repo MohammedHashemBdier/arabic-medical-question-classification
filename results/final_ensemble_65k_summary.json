@@ -1,0 +1,56 @@
+{
+  "final_sub_65k_v1_power": {
+    "method": "OOF-Learned GeoMean 65k (gamma=0.0)",
+    "weights": {
+      "arabertv02_wlp_65k": 0.065,
+      "arabertv02_wlp_65k_s2": 0.06,
+      "arabertv02_dapt_wlp_5f": 0.223,
+      "arbertv2_wlp_65k": 0.132,
+      "marbertv2_wlp_65k": 0.131,
+      "camelbert_wlp_65k": 0.064,
+      "sparse_mlp_v2_65k_5f": 0.079,
+      "sparse_mlp_5f": 0.049,
+      "classical_v4_65k_5f": 0.102,
+      "nbsvm_65k_5f": 0.079,
+      "subword_5f": 0.016
+    },
+    "counts": [
+      1011,
+      1001,
+      955,
+      994,
+      927,
+      1028,
+      502,
+      414,
+      236,
+      199
+    ]
+  },
+  "final_sub_65k_v2_balanced": {
+    "method": "0.50*OOF_Geo_65k + 0.50*sub05_core",
+    "core_weights": {
+      "arabertv02": 0.25,
+      "arbertv2_msd": 0.2,
+      "marbertv2": 0.08,
+      "camelbert_mix": 0.07,
+      "classical": 0.2,
+      "classical_v2": 0.2
+    },
+    "counts": [
+      1005,
+      1001,
+      965,
+      1004,
+      919,
+      1031,
+      494,
+      412,
+      238,
+      198
+    ]
+  },
+  "agree_geo65k_vs_hybrid": 0.9915,
+  "agree_geo65k_vs_sub05": 0.9788,
+  "agree_hybrid_vs_sub05": 0.9868
+}
